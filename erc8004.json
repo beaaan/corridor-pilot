@@ -1,0 +1,40 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "CorridorPilot",
+  "description": "Autonomous Cross-Border Contractor Settlement Agent on Celo Mainnet — converts USD₮ into local stablecoins (wBRL, cNGN, IDRX, wARS, wCOP, wMXN) via Textile FX under an onchain policy-enforced Altana Smart Agentic Wallet with ERC-8021 attribution, x402 billing, and Self Agent ID verification.",
+  "active": true,
+  "x402Support": true,
+  "services": [
+    {
+      "name": "web",
+      "endpoint": "https://github.com/beaaan/corridor-pilot"
+    },
+    {
+      "name": "altana-keystore-wallet",
+      "endpoint": "https://explorer.altana.network/wallet/0xCAB0f2AEC22484F18Fa8F31B6917AF87eeB5904a"
+    },
+    {
+      "name": "x402-facilitator",
+      "endpoint": "https://api.x402.celo.org",
+      "version": "2"
+    },
+    {
+      "name": "textile-fx-corridors",
+      "endpoint": "https://api.textilecredit.com/v2",
+      "version": "2"
+    }
+  ],
+  "supportedCorridors": [
+    "USDT->wBRL",
+    "USDT->cNGN",
+    "USDT->IDRX",
+    "USDT->wARS",
+    "USDT->wCOP",
+    "USDT->wMXN"
+  ],
+  "attributionCodes": [
+    "corridor_pilot",
+    "celo_638c10fecaeb"
+  ],
+  "registrations": []
+}

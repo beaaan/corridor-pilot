@@ -39,6 +39,9 @@ Below are concrete strengths and actionable engineering improvements we discover
    - Because Celo has 18-decimal fee-currency adapters for `USDT`/`USAT` that share the same `symbol()` as the 6-decimal canonical tokens, exporting verified `CELO_TOKENS` constants (`USDC`, `USDT`, `wBRL`, `cNGN`, etc.) alongside `CELO` in `@altananetwork/sdk` would prevent 10^12 decimal mistakes in `grantSession` spend limits.
 5. **KeyStore Explorer Deep Link & Session Status Webhook:**
    - Adding a lightweight `client.getSessionStatus({ wallet, session, chainId })` read helper returning `{ active, revoked, expiresAt, remainingSpendByToken }` would let treasury dashboards render live onchain spend-cap progress bars with a single SDK call instead of manual RPC reads.
+6. **Celo Mainnet KeyStore Registration Fee vs. Hackathon Faucet Sizing (`quoteGrantSession` Live Finding):**
+   - Running `client.quoteGrantSession()` live on Celo Mainnet (`42220`) on Dec 1, 2026 reported `~18.56 CELO` needed for initial admin + session KeyStore registration (`9.28 CELO` per key, `~$1.10 USD` total at `$0.0594/CELO`), whereas the hackathon CELO faucet (`PM2M4C`) drips `0.25 CELO`.
+   - **Suggestion:** Document the exact Celo Mainnet KeyStore registration fee prominently on `docs.altana.network/concepts/networks` (and surface the USD equivalent alongside the CELO amount in `quoteGrantSession` errors) so builders know upfront to fund ~20 CELO (`~$1.20`) before running `grantSession()`.
 
 ---
 
