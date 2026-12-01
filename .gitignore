@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+dist/
+coverage/
+
+# Secrets & Wallets (HARD SECURITY RULE)
+.env
+.env.*
+!.env.example
+.wallets/
+*.key
+*.pem
+*secret*
+*burner*
+*private*
+
+# Local research / scratch caches / internal handoff
+.docs/
+.loops_raw.html
+.loops_text.txt
+.self/
+demo-artifacts/
+HANDOFF.md
+*.log
+.DS_Store
+Thumbs.db

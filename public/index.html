@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CorridorPilot — Autonomous Celo Contractor Settlement Agent</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121614'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='14' fill='%23fcff52'%3ECP%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-mark">CP</span>
+          <div>
+            <div class="brand-name">CorridorPilot</div>
+            <div class="brand-sub">Autonomous Cross-Border Settlement · Celo Mainnet (42220)</div>
+          </div>
+        </div>
+        <div class="protocol-pills" id="protocolPills">
+          <span class="pill pill-live"><span class="dot"></span>Celo Mainnet</span>
+          <span class="pill" id="pillTextile">Textile FX: checking...</span>
+          <span class="pill" id="pillX402">x402: checking...</span>
+          <span class="pill pill-mono" id="pillAttr">ERC-8021: loading...</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Hero & Named User Context -->
+      <section class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">MERIDIAN REMOTE STUDIO · TREASURY OPERATIONS DESK</div>
+          <h1>Pay global contractors in <em>local stablecoins</em> under onchain session limits.</h1>
+          <p class="hero-desc">
+            CorridorPilot converts treasury <strong>USD₮</strong> into <strong>wBRL, cNGN, IDRX, wARS, and wCOP</strong>
+            via live <strong>Textile FX</strong> RFQ quotes on Celo Mainnet—operating from a non-custodial
+            <strong>Altana Smart Agentic Wallet</strong> with onchain spend caps, contract allowlists,
+            1-tx emergency revoke, <strong>ERC-8004</strong> identity, <strong>ERC-8021</strong> attribution tags,
+            <strong>x402</strong> billing, and <strong>Self Agent ID</strong> human-proof gating.
+          </p>
+          <div class="hero-meta-row">
+            <div class="meta-chip">
+              <span class="meta-label">Altana Smart Wallet</span>
+              <code id="walletAddress">0x...</code>
+            </div>
+            <div class="meta-chip">
+              <span class="meta-label">ERC-8004 Registry</span>
+              <code id="erc8004Status">Loading...</code>
+            </div>
+            <div class="meta-chip">
+              <span class="meta-label">Mainnet Balances</span>
+              <strong id="walletBalances">-- CELO · -- USD₮</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Altana Smart Agentic Wallet Control Card -->
+        <aside class="card session-card" id="sessionCard">
+          <div class="card-head">
+            <div>
+              <div class="card-kicker">ALTANA SMART AGENTIC WALLET</div>
+              <h2>Session Policy &amp; Kill Switch</h2>
+            </div>
+            <span class="status-badge badge-active" id="sessionStatusBadge">ACTIVE</span>
+          </div>
+
+          <div class="cap-box">
+            <div class="cap-row">
+              <span>Daily USD₮ Spend Cap</span>
+              <strong class="mono" id="capNumbers">$0.00 / $25.00 USD₮</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="capProgress" style="width: 0%"></div>
+            </div>
+            <div class="cap-sub">
+              <span>Relay Gas Cap: <strong id="celoCap">0.20 CELO/day</strong></span>
+              <span>Expires: <strong id="sessionExpiry">--</strong></span>
+            </div>
+          </div>
+
+          <div class="allowlist-wrap">
+            <div class="section-mini-label">ONCHAIN CONTRACT ALLOWLIST (8 CONTRACTS)</div>
+            <div class="allowlist-tags" id="allowlistTags"></div>
+          </div>
+
+          <div class="session-actions">
+            <button class="btn btn-danger" id="btnRevokeSession" type="button">
+              Emergency Revoke (1-Tx Kill)
+            </button>
+            <button class="btn btn-secondary" id="btnGrantSession" type="button">
+              Grant Fresh Session ($25 Cap)
+            </button>
+            <button class="btn btn-ghost" id="btnProbeContract" type="button">
+              Probe Unallowlisted Contract Attack
+            </button>
+          </div>
+          <div class="inline-feedback" id="sessionFeedback" aria-live="polite"></div>
+        </aside>
+      </section>
+
+      <!-- Live Textile FX Corridors Strip -->
+      <section class="card corridors-section">
+        <div class="section-header">
+          <div>
+            <div class="card-kicker">TRACK 1 · LIVE TEXTILE FX V2 RFQ (CELO MAINNET 42220)</div>
+            <h2>Live Stablecoin Corridors</h2>
+          </div>
+          <div class="corridor-controls">
+            <label for="previewAmountInput" class="input-label">Quote Size (USD₮)</label>
+            <input
+              id="previewAmountInput"
+              class="input-compact mono"
+              type="number"
+              min="1"
+              step="1"
+              value="10"
+            />
+            <button class="btn btn-primary" id="btnRefreshCorridors" type="button">
+              Refresh Live Quotes
+            </button>
+          </div>
+        </div>
+        <div class="corridors-grid" id="corridorsGrid">
+          <div class="corridor-skeleton">Fetching live Celo Mainnet quotes from api.textilecredit.com/v2/rfq/preview...</div>
+        </div>
+      </section>
+
+      <!-- Contractor Settlement Desk + Self Agent ID Gate -->
+      <section class="desk-grid">
+        <div class="card invoices-card">
+          <div class="section-header">
+            <div>
+              <div class="card-kicker">AUTONOMOUS PAYROLL QUEUE · SELF AGENT ID GATED</div>
+              <h2>Contractor Settlement Desk</h2>
+            </div>
+            <button class="btn btn-secondary" id="btnToggleNewInvoice" type="button">
+              + New Invoice
+            </button>
+          </div>
+
+          <!-- Self Agent ID Identity Mode Bar -->
+          <div class="self-gate-bar">
+            <div class="self-gate-info">
+              <strong>Self Agent ID Caller Mode:</strong>
+              <span>Switch caller identity to test verified human-backed access vs. unverified bot rejection.</span>
+            </div>
+            <div class="segmented" role="group" aria-label="Self Agent ID Mode">
+              <button
+                type="button"
+                class="seg-btn active"
+                id="modeVerifiedBtn"
+                data-mode="verified"
+              >
+                Verified Self Agent (#1 Mainnet)
+              </button>
+              <button
+                type="button"
+                class="seg-btn"
+                id="modeUnverifiedBtn"
+                data-mode="unverified"
+              >
+                Unverified Bot (No Proof)
+              </button>
+            </div>
+          </div>
+
+          <!-- Add Invoice Drawer -->
+          <form class="invoice-form hidden" id="newInvoiceForm">
+            <div class="form-grid">
+              <label>
+                Contractor Name
+                <input type="text" name="contractorName" required placeholder="e.g. Sofia Mendes" />
+              </label>
+              <label>
+                Role
+                <input type="text" name="role" required placeholder="e.g. Smart Contract Auditor" />
+              </label>
+              <label>
+                Local Corridor
+                <select name="currency">
+                  <option value="wBRL">wBRL — Brazil</option>
+                  <option value="cNGN">cNGN — Nigeria</option>
+                  <option value="IDRX">IDRX — Indonesia</option>
+                  <option value="wARS">wARS — Argentina</option>
+                  <option value="wCOP">wCOP — Colombia</option>
+                  <option value="wMXN">wMXN — Mexico</option>
+                </select>
+              </label>
+              <label>
+                Amount (USD₮)
+                <input type="number" name="amountUsdt" min="1" step="0.5" value="4" required />
+              </label>
+              <label class="span-2">
+                External Recipient Wallet (Celo Mainnet)
+                <input
+                  type="text"
+                  name="recipientAddress"
+                  required
+                  placeholder="0x..."
+                  id="defaultRecipientInput"
+                />
+              </label>
+              <label class="span-2">
+                Deliverable Description
+                <input
+                  type="text"
+                  name="description"
+                  required
+                  placeholder="e.g. Milestone 2 API integration & QA"
+                />
+              </label>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Queue Contractor Invoice</button>
+              <button class="btn btn-ghost" type="button" id="btnCancelInvoice">Cancel</button>
+            </div>
+          </form>
+
+          <div class="inline-feedback" id="settlementFeedback" aria-live="polite"></div>
+
+          <div class="invoice-list" id="invoiceList"></div>
+        </div>
+
+        <!-- Right column: x402 Protocol Inspector + Audit Trail -->
+        <div class="side-stack">
+          <div class="card x402-card">
+            <div class="card-head">
+              <div>
+                <div class="card-kicker">CELO NATIVE X402 FACILITATOR + ERC-8004</div>
+                <h2>HTTP 402 Payment &amp; Identity Inspector</h2>
+              </div>
+            </div>
+            <p class="muted-small">
+              Probe our live <code>GET /api/x402/corridor-quote</code> endpoint backed by
+              <code>@x402/hono</code> + <code>api.x402.celo.org</code> (accepts USDC, USDT via EIP-3009,
+              and local wBRL via Permit2).
+            </p>
+            <div class="x402-actions">
+              <button class="btn btn-primary" id="btnProbeX402" type="button">
+                Probe Live HTTP 402 Challenge
+              </button>
+              <button class="btn btn-secondary" id="btnInspect8004" type="button">
+                View ERC-8004 Registration JSON
+              </button>
+            </div>
+            <pre class="code-box" id="inspectorOutput">// Click a probe above to inspect live Celo x402 headers or ERC-8004 metadata</pre>
+          </div>
+
+          <div class="card audit-card">
+            <div class="card-head">
+              <div>
+                <div class="card-kicker">CRYPTOGRAPHIC AUDIT TRAIL</div>
+                <h2>Live Agent Event Log</h2>
+              </div>
+              <span class="mono muted-small" id="auditCount">0 events</span>
+            </div>
+            <div class="audit-list" id="auditList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>CorridorPilot · Built for <strong>Agents Open for Business (Celo × Loops House)</strong></span>
+        <span>Tracks: Stablecoin Corridors (Textile FX) · Altana Smart Agentic Wallets · Self Agent ID</span>
+      </div>
+    </footer>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

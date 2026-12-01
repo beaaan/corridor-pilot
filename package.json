@@ -1,0 +1,39 @@
+{
+  "name": "corridor-pilot",
+  "version": "1.0.0",
+  "description": "Autonomous Cross-Border Contractor Settlement Agent on Celo Mainnet — powered by Textile FX, Altana Smart Agentic Wallets, ERC-8004, ERC-8021 Attribution Tags, x402, and Self Agent ID.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server/index.ts",
+    "start": "tsx src/server/index.ts",
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "cli:corridors": "tsx src/cli/corridors.ts",
+    "cli:status": "tsx src/cli/status.ts",
+    "mainnet:demo": "tsx src/cli/mainnet-demo.ts",
+    "mainnet:register-8004": "tsx src/cli/register-erc8004.ts",
+    "e2e": "python scripts/e2e_and_demo.py"
+  },
+  "dependencies": {
+    "@altananetwork/sdk": "latest",
+    "@celo/attribution-tags": "latest",
+    "@hono/node-server": "^1.14.1",
+    "@selfxyz/agent-sdk": "latest",
+    "@x402/core": "latest",
+    "@x402/evm": "latest",
+    "@x402/fetch": "latest",
+    "@x402/hono": "latest",
+    "dotenv": "^16.4.7",
+    "hono": "^4.7.5",
+    "viem": "^2.45.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  }
+}
